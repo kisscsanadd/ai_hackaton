@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-add-admin-note-to-vacation-requests-table
+      author: junie
+      changes:
+        - addColumn:
+            tableName: vacation_requests
+            columns:
+              - column:
+                  name: admin_note
+                  type: varchar(255)

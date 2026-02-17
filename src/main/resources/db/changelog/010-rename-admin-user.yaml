@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260206-10
+      author: junie
+      changes:
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: admin@example.com
+            where: email = 'admin@hackaton.hu'

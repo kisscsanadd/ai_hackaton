@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-alter-admin-extra-days-fk-cascade
+      author: junie
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: admin_extra_days
+            constraintName: fk_admin_extra_days_user
+        - addForeignKeyConstraint:
+            baseTableName: admin_extra_days
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_admin_extra_days_user
+            onDelete: CASCADE

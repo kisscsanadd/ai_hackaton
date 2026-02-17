@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260206-8
+      author: junie
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM users WHERE email = 'admin@example.com'
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: admin@example.com
+              - column:
+                  name: password
+                  value: $2a$10$lb5avQL2tCqu1csySq.GMuS97sT6bCJlKHbgASnnO6RUAlUBsJ2Hy
+              - column:
+                  name: role
+                  value: ADMIN
+              - column:
+                  name: status
+                  value: ACTIVE
+        - insert:
+            tableName: user_profiles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: (SELECT id FROM users WHERE email = 'admin@example.com')
+              - column:
+                  name: birth_year
+                  valueNumeric: 1990
+              - column:
+                  name: start_date
+                  valueDate: 2020-01-01
+              - column:
+                  name: children_count
+                  valueNumeric: 0
+              - column:
+                  name: disabled_children_count
+                  valueNumeric: 0
+              - column:
+                  name: personal_disability
+                  valueBoolean: false
+              - column:
+                  name: hazardous_work
+                  valueBoolean: false
